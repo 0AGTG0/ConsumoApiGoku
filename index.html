@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>VUE</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        <link rel="stylesheet" href="css/gokuStyle.css">
+        <!--<script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script>-->
+    </head>
+    <body id="contenedor">
+        <header class="bg-success text-center text-white">
+            <span class="h2">VUE</span>
+        </header>
+
+        <section class="container-fluid text-center" v-show="mostrar">
+            <div class="row">
+                <h2 class="col-12">VUE API</h2>
+                
+                <h2 class="col-12">Personajes</h2>
+                <div class="card col-2 p-2 mb-3" v-for="personaje in personajeFiltrado" :key="personaje.id" class="col-md-6 offset-md-3">
+                    <img class="card-img-top" :src="personaje.image" :title="personaje.name"></img>
+                    <div class="card-body">
+                        <h5 class="card-title">Nombre: {{personaje.name}}</h5>
+                        <p class="card-text">Ki: {{personaje.ki}}</p>
+                        <p class="card-text">Raza: {{personaje.race}}</p>
+                        <a href="#" class="btn btn-primary" @click="verMas(personaje)">Ver más...</a>
+                    </div>
+                </div>
+            </div>
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorRaza('Todos')">Todos</button>
+                <button class="btn filter-btn" @click="filtrarPorRaza('Saiyan')">Saiyans</button>
+                <button class="btn filter-btn" @click="filtrarPorRaza('Namekian')">Namekians</button>
+                <button class="btn filter-btn" @click="filtrarPorRaza('Frieza Race')">Frieza Race</button>
+                <button class="btn filter-btn" @click="filtrarPorRaza('Human')">Humanos</button>
+            </div>
+        </section>
+        
+        <section class="container-fluid text-center" v-show="!mostrar">
+            <div class="row mt-5" v-if="persSelect">
+                <div class="col-6 d-flex justify-content-center">
+                    <img :src="persSelect.image" :title="persSelect.name"></img>
+                </div>
+                <div class="col-6 d-flex flex-column align-items-center justify-content-center">
+                    <h5>Genero: {{persSelect.gender}}</h5>
+                    <h5>Descripción: {{persSelect.description}}</h5>
+                </div>
+            </div>
+            <button class="btn btn-danger " @click="volver()">Cerrar</button>
+        </section>
+
+        <footer class="bg-dark text-center text-white">
+            <span class="h2">Frameworks</span>
+        </footer>
+        
+        <script src="js/vue3.js"></script>
+        <script src="js/axios.min.js"></script>
+        <!--https://github.com/axios/axios-->
+        <script src="js/funciones.js"></script>
+    </body>
+</html>
